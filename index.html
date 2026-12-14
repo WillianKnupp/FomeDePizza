@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizzaria Fome de Pizza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="navbar container">
+      <h1 class="logo">Fome de Pizza</h1>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" type="button">Menu</button>
+      <ul class="nav-links" id="navigation">
+        <li><a href="#menu">Cardápio</a></li>
+        <li><a href="#about">Sobre</a></li>
+        <li><a href="#testimonials">Avaliações</a></li>
+        <li><a href="#contact">Contato</a></li>
+      </ul>
+      <a href="#menu" class="btn btn-nav">Peça Agora</a>
+    </nav>
+
+    <section class="hero-content container">
+      <div class="hero-text">
+        <span class="badge">Forno a lenha desde 1998</span>
+        <h2>A pizza perfeita para o seu momento</h2>
+        <p>
+          Massa artesanal, ingredientes frescos e sabor inesquecível.
+          Entregamos quentinha na sua casa em até 30 minutos.
+        </p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn">Ver Cardápio</a>
+          <a href="#menu" class="btn btn-outline">Fazer Pedido</a>
+        </div>
+      </div>
+      <div class="hero-image"><span class="badge">Feita para compartilhar</span><p>Seu sabor favorito.<br>Do forno à sua mesa.</p><a class="btn" href="#menu">Montar meu pedido →</a></div>
+    </section>
+  </header>
+
+  <main>
+    <section id="menu" class="section container">
+      <div class="section-header">
+        <h3>As mais pedidas</h3>
+        <p>Escolha seu sabor favorito e aproveite nossas promoções.</p>
+      </div>
+      <label class="search-label" for="search">Encontre sua pizza</label>
+      <input id="search" type="search" placeholder="Busque por sabor ou ingrediente…">
+      <p id="no-results" hidden>Nenhuma pizza encontrada. Tente outro ingrediente.</p>
+      <div class="cards">
+        <article class="card">
+          <h4>Margherita Especial</h4>
+          <p>Molho de tomate, muçarela de búfala, manjericão e azeite extra virgem.</p>
+          <span>R$ 52,90</span><button type="button" class="btn add-pizza" data-id="0">Adicionar ao pedido +</button>
+        </article>
+        <article class="card">
+          <h4>Calabresa Premium</h4>
+          <p>Molho de tomate, calabresa artesanal, cebola roxa e azeitonas pretas.</p>
+          <span>R$ 49,90</span><button type="button" class="btn add-pizza" data-id="1">Adicionar ao pedido +</button>
+        </article>
+        <article class="card">
+          <h4>Frango com Catupiry</h4>
+          <p>Frango desfiado temperado, catupiry original e toque de orégano.</p>
+          <span>R$ 54,90</span><button type="button" class="btn add-pizza" data-id="2">Adicionar ao pedido +</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="section section-dark">
+      <div class="container about-grid">
+        <div>
+          <h3>Tradição italiana com toque brasileiro</h3>
+          <p>
+            Na Pizzaria Fome de Pizza, cada pizza é preparada com fermentação lenta e ingredientes selecionados.
+            Nosso compromisso é unir qualidade, rapidez e um atendimento que faz você se sentir em casa.
+          </p>
+        </div>
+        <ul class="about-list">
+          <li>Ingredientes frescos todos os dias</li>
+          <li>Entrega rápida em toda a região</li>
+          <li>Promoções exclusivas no delivery</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="testimonials" class="section container">
+      <div class="section-header">
+        <h3>O que os clientes dizem</h3>
+      </div>
+      <div class="cards">
+        <article class="card testimonial">
+          <p>"A melhor pizza da cidade! Massa leve e recheio generoso."</p>
+          <strong>- Carla M.</strong>
+        </article>
+        <article class="card testimonial">
+          <p>"Chegou super rápido e quentinha. Virou nossa pizzaria oficial."</p>
+          <strong>- João P.</strong>
+        </article>
+        <article class="card testimonial">
+          <p>"Atendimento excelente e sabores incríveis. Recomendo demais!"</p>
+          <strong>- Luiza R.</strong>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="footer">
+    <div class="container footer-content">
+      <div>
+        <h4>Fome de Pizza</h4>
+        <p>Rua das Oliveiras, 245 - Centro</p>
+        <p>Aberto todos os dias: 18h às 23h</p>
+      </div>
+      <div>
+        <p><strong>WhatsApp:</strong> (11) 99999-9999</p>
+        <p><strong>Telefone:</strong> (11) 3333-2222</p>
+        <p><strong>Instagram:</strong> @bellanapoli</p>
+      </div>
+      <button type="button" class="btn open-cart">Montar pedido</button>
+    </div>
+  </footer>
+<button type="button" class="btn cart-launcher open-cart" aria-haspopup="dialog">Meu pedido · <span id="cart-count">0</span> · <span id="cart-total">R$ 0,00</span></button>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="cart" aria-labelledby="cart-title">
+    <div class="dialog-heading"><div><span class="eyebrow">Fome de Pizza</span><h2 id="cart-title">Seu pedido</h2></div><button type="button" id="close-cart" class="icon-button" aria-label="Fechar pedido">×</button></div>
+    <div id="cart-items"></div>
+    <p class="total-line">Subtotal <strong id="subtotal">R$ 0,00</strong></p>
+    <p class="muted">Entrega e disponibilidade serão confirmadas pela pizzaria. Nenhum pagamento é realizado neste site.</p>
+    <form id="order-form">
+      <label for="customer">Seu nome</label><input id="customer" name="customer" required maxlength="80" autocomplete="name">
+      <label for="delivery">Como deseja receber?</label><select id="delivery" name="delivery"><option value="retirada">Retirar na pizzaria</option><option value="entrega">Receber em casa</option></select>
+      <div id="address-field" hidden><label for="address">Endereço completo (rua, número e bairro)</label><input id="address" name="address" maxlength="240" autocomplete="street-address"></div>
+      <label for="payment">Forma de pagamento desejada</label><select id="payment" name="payment"><option>Pix</option><option>Cartão na entrega/retirada</option><option>Dinheiro</option></select>
+      <label for="notes">Observações (opcional)</label><textarea id="notes" name="notes" rows="2" maxlength="400" placeholder="Ex.: sem cebola; preciso de troco para R$ 100."></textarea>
+      <button class="btn" id="prepare-order" type="submit">Revisar pedido</button>
+    </form>
+    <section id="order-review" hidden aria-labelledby="review-title"><h3 id="review-title">Confira antes de enviar</h3><pre id="order-summary"></pre><p id="send-status" role="status"></p><a id="whatsapp-link" class="btn" target="_blank" rel="noopener noreferrer" hidden>Abrir no WhatsApp</a><button id="copy-order" class="btn btn-secondary" type="button">Copiar resumo</button></section>
+  </dialog>
+  <noscript><p class="container">Ative o JavaScript para montar seu pedido.</p></noscript>
+  <script src="script.js" defer></script>
+</body>
+</html>
